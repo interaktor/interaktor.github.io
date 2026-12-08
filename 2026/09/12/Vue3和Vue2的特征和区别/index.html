@@ -133,7 +133,8 @@
 <h2 id="关于Vue的文件">关于Vue的文件</h2>
 <p>当我们把Vue下载下来后，会发现有诸多文件，当然我们不必担心要记太多，因为实际我们用到的只有一个文件夹</p>
 <p><img src="https://i.ibb.co/QFdg2VXH/Screenshot-2026-09-12-at-10-47-37.png" alt="vue"></p>
-<p>我们重点看src这个文件夹内，里面就是我们后继写的所有组件和入口，有main.ts和App.vue，可以理解为main.ts就是启动器，它不负责写东西，只做初始化配置。App.vue就是所有组件的根，也就是后继所有的组件都要在这里组装起来，简单说的话main.ts负责把应用启动，而App.vue负责应用长什么样，两者缺一不可，在后继写组件我们会单独创建一个文件夹在src里面，叫components里面专门存放页面中的各种模块</p>
+<p>我们重点看src这个文件夹内，里面就是我们后继写的所有组件和入口，有main.ts和App.vue，可以理解为main.ts就是启动器，它不负责写东西，只做初始化配置。</p>
+<p>App.vue就是所有组件的根，也就是后继所有的组件都要在这里组装起来，简单说的话main.ts负责把应用启动，而App.vue负责应用长什么样，两者缺一不可，在后继写组件我们会单独创建一个文件夹在src里面，叫components里面专门存放页面中的各种模块</p>
 <h2 id="Vue2（选择-属性式API）">Vue2（选择/属性式API）</h2>
 <p>这里讲Vue2是很有必要的，因为我们需要要了解它，在后继遇到Vue2的代码时，也能看懂，先说一下Vue的框架</p>
 <pre class="language-vue" data-language="vue"><code class="language-vue"><span class="token tag"><span class="token tag"><span class="token punctuation">&lt;</span>template</span><span class="token punctuation">></span></span>
@@ -179,7 +180,8 @@
 </span></span><span class="token tag"><span class="token tag"><span class="token punctuation">&lt;/</span>style</span><span class="token punctuation">></span></span></code></pre>
 <p>上面大概讲了一下Vue2的代码格式，以及它的一些用法，因为后继不到万不得已的时候，我们最好只写Vue3，千万不要两者混写，上面主要是大概了解一下2代的特征，后面讲到3代就有很明显的区别</p>
 <h2 id="Vue3（组合式API）">Vue3（组合式API）</h2>
-<p>来到正题，Vue3和Vue2最大的区别就是采用了Composition API，核心在于不用像Vue2中，我要设定一个数据，然后我还要在methods中设定它的方法，以及其它的computed或watch，这样算下来要写4遍，如果有多个数据那就重复上面的操作，这样会导致冗余很大，在Vue3中我们所有的代码都只在setup() {}里面写，核心优势是在它不像Vue2要写data和methods，只需要一个setup即可，而且它弱化了this，使得所有数据和方法更方便调用</p>
+<p>来到正题，Vue3和Vue2最大的区别就是采用了Composition API，核心在于不用像Vue2中，我要设定一个数据，然后我还要在methods中设定它的方法，以及其它的computed或watch</p>
+<p>这样算下来要写4遍，如果有多个数据那就重复上面的操作，这样会导致冗余很大，在Vue3中我们所有的代码都只在setup() {}里面写，核心优势是在它不像Vue2要写data和methods，只需要一个setup即可，而且它弱化了this，使得所有数据和方法更方便调用</p>
 <pre class="language-vue" data-language="vue"><code class="language-vue"><span class="token tag"><span class="token tag"><span class="token punctuation">&lt;</span>template</span><span class="token punctuation">></span></span>
 			<span class="token tag"><span class="token tag"><span class="token punctuation">&lt;</span>p</span><span class="token punctuation">></span></span>我是&#123;&#123;a&#125;&#125;<span class="token tag"><span class="token tag"><span class="token punctuation">&lt;/</span>p</span><span class="token punctuation">></span></span>
       <span class="token tag"><span class="token tag"><span class="token punctuation">&lt;</span>p</span><span class="token punctuation">></span></span>我是&#123;&#123;b&#125;&#125;<span class="token tag"><span class="token tag"><span class="token punctuation">&lt;/</span>p</span><span class="token punctuation">></span></span>
@@ -223,7 +225,8 @@
 </span></span><span class="token tag"><span class="token tag"><span class="token punctuation">&lt;/</span>style</span><span class="token punctuation">></span></span>
 
   </code></pre>
-<p>可以看到这里setup还是有一个问题的，那就是每当我们创建了新数据或是方法，那我们就需要在return写一下，这也是最麻烦的点，或许有没有更方便的方法呢？答案是有的，我们只需要在script中添加setup就变成setup语法糖，它的好处是帮我们省去了写setup(){}，最重要的是它自带了return，不需要我们手动去写返回值，下面简单看一下代码</p>
+<p>可以看到这里setup还是有一个问题的，那就是每当我们创建了新数据或是方法，那我们就需要在return写一下，这也是最麻烦的点，或许有没有更方便的方法呢？</p>
+<p>答案是有的，我们只需要在script中添加setup就变成setup语法糖，它的好处是帮我们省去了写setup(){}，最重要的是它自带了return，不需要我们手动去写返回值，下面简单看一下代码</p>
 <pre class="language-vue" data-language="vue"><code class="language-vue"><span class="token tag"><span class="token tag"><span class="token punctuation">&lt;</span>template</span><span class="token punctuation">></span></span>
 			<span class="token tag"><span class="token tag"><span class="token punctuation">&lt;</span>p</span><span class="token punctuation">></span></span>我是&#123;&#123;a&#125;&#125;<span class="token tag"><span class="token tag"><span class="token punctuation">&lt;/</span>p</span><span class="token punctuation">></span></span>
       <span class="token tag"><span class="token tag"><span class="token punctuation">&lt;</span>p</span><span class="token punctuation">></span></span>我是&#123;&#123;b&#125;&#125;<span class="token tag"><span class="token tag"><span class="token punctuation">&lt;/</span>p</span><span class="token punctuation">></span></span>

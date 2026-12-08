@@ -132,9 +132,13 @@
   <h2 id="前言">前言</h2>
 <p>Vue3学完也有快一周了，第一次尝试把JavaScript的东西移植到Vue上，感受到了两者的差异以及它们不同的思维模式，这次移植的是一个日历系统，经常出现在一些复古个人Blog上，挺有意思的，这次来讲一下如何把它转化为Vue版本，以及过程中遇到的一些坑和细节。</p>
 <h2 id="数据分工">数据分工</h2>
-<p>首先要搭建好最基本的框架，使用table来制作，框架是thead显示Sun ~ Sat 共7天的周数，而tbody则只有一个tr和里面一个td，剩下的所有都交给Vue来完成，我们只需要在tr和td去上用v-for遍历就行，而我们一个tr里面要有7个的td（7个数据），这是因为刚好和7个星期对上</p>
+<p>首先要搭建好最基本的框架，使用table来制作，框架是thead显示Sun ~ Sat 共7天的周数。</p>
+<p>而tbody则只有一个tr和里面一个td，剩下的所有都交给Vue来完成，我们只需要在tr和td去上用v-for遍历就行</p>
+<p>而我们一个tr里面要有7个的td（7个数据），这是因为刚好和7个星期对上</p>
 <p><img src="https://i.ibb.co/jvM1ymxQ/Calendar.png" alt="日历"></p>
-<p>，但是当月第一天可能是<code>星期一及以上的日期</code>，前面的星期就会变成空的（图片上是因为当月第一天是周日所以没有空格子），所以一个td里面不仅有数字还可能有’空格’，这些都要计算好，且这个日历每天是会变化的，所以要动态的去计算，要用到computed。框架搭建好之后再创建一个hooks来专门存放日历的逻辑数据，然后我们就可以先从useCalendar.ts开始讲，这也是最重要的部分</p>
+<p>但是当月第一天可能是<code>星期一及以上的日期</code>，前面的星期就会变成空的（图片上是因为当月第一天是周日所以没有空格子）</p>
+<p>所以一个td里面不仅有数字还可能有’空格’，这些都要计算好，且这个日历每天是会变化的，所以要动态的去计算，要用到computed。</p>
+<p>框架搭建好之后再创建一个hooks来专门存放日历的逻辑数据，然后我们就可以先从useCalendar.ts开始讲，这也是最重要的部分</p>
 <h2 id="useCalendar-ts">useCalendar.ts</h2>
 <pre class="language-typescript" data-language="typescript"><code class="language-typescript"><span class="token keyword">import</span> <span class="token punctuation">&#123;</span>ref<span class="token punctuation">,</span>computed<span class="token punctuation">&#125;</span> <span class="token keyword">from</span> <span class="token string">'vue'</span>
 <span class="token keyword">export</span> <span class="token keyword">default</span> <span class="token keyword">function</span><span class="token punctuation">(</span><span class="token punctuation">)</span> <span class="token punctuation">&#123;</span>
@@ -236,31 +240,7 @@
         year<span class="token punctuation">.</span>value<span class="token operator">--</span>
        <span class="token punctuation">&#125;</span>
     <span class="token punctuation">&#125;</span> 
-</span></span><span class="token tag"><span class="token tag"><span class="token punctuation">&lt;/</span>script</span><span class="token punctuation">></span></span>
-
-<span class="token tag"><span class="token tag"><span class="token punctuation">&lt;</span>style</span> <span class="token attr-name">scoped</span><span class="token punctuation">></span></span><span class="token style"><span class="token language-css">
-<span class="token selector">.today_class</span> <span class="token punctuation">&#123;</span>
-    <span class="token property">background-color</span><span class="token punctuation">:</span> #2f2f2f<span class="token punctuation">;</span>
-    <span class="token property">color</span><span class="token punctuation">:</span> white<span class="token punctuation">;</span>
-<span class="token punctuation">&#125;</span>
-<span class="token selector">pre</span> <span class="token punctuation">&#123;</span>
-    <span class="token property">text-align</span><span class="token punctuation">:</span> center<span class="token punctuation">;</span>
-    <span class="token property">color</span><span class="token punctuation">:</span> lightseagreen<span class="token punctuation">;</span>
-<span class="token punctuation">&#125;</span>
-<span class="token selector">button</span> <span class="token punctuation">&#123;</span>
-    <span class="token property">margin</span><span class="token punctuation">:</span> 5px<span class="token punctuation">;</span>
-    <span class="token property">height</span><span class="token punctuation">:</span> 40px<span class="token punctuation">;</span>
-<span class="token punctuation">&#125;</span>
-<span class="token selector">.btn</span> <span class="token punctuation">&#123;</span>
-    <span class="token property">margin-top</span><span class="token punctuation">:</span> 20px<span class="token punctuation">;</span>
-    <span class="token property">text-align</span><span class="token punctuation">:</span> center<span class="token punctuation">;</span>
-<span class="token punctuation">&#125;</span>
-<span class="token selector">table</span> <span class="token punctuation">&#123;</span>
-		<span class="token property">cursor</span><span class="token punctuation">:</span> pointer<span class="token punctuation">;</span>
-    <span class="token property">text-align</span><span class="token punctuation">:</span> center<span class="token punctuation">;</span>
-    <span class="token property">margin</span><span class="token punctuation">:</span> 0 auto<span class="token punctuation">;</span>
-<span class="token punctuation">&#125;</span>
-</span></span><span class="token tag"><span class="token tag"><span class="token punctuation">&lt;/</span>style</span><span class="token punctuation">></span></span></code></pre>
+</span></span><span class="token tag"><span class="token tag"><span class="token punctuation">&lt;/</span>script</span><span class="token punctuation">></span></span></code></pre>
 <h2 id="关于tr和td的运作">关于tr和td的运作</h2>
 <p>一开始我也没搞懂它是怎么运作的，后来把它想像成双重for循环就很好理解，我们拆开来看一下，它是如何运作的</p>
 <pre class="language-vue" data-language="vue"><code class="language-vue"><span class="token tag"><span class="token tag"><span class="token punctuation">&lt;</span>tr</span> <span class="token attr-name">v-for</span><span class="token attr-value"><span class="token punctuation attr-equals">=</span><span class="token punctuation">"</span>(seven, index) in rowSeven<span class="token punctuation">"</span></span> <span class="token attr-name">:key</span><span class="token attr-value"><span class="token punctuation attr-equals">=</span><span class="token punctuation">"</span>index<span class="token punctuation">"</span></span><span class="token punctuation">></span></span>
@@ -268,19 +248,23 @@
 <span class="token tag"><span class="token tag"><span class="token punctuation">&lt;</span>td</span> <span class="token attr-name">v-for</span><span class="token attr-value"><span class="token punctuation attr-equals">=</span><span class="token punctuation">"</span>(one_day, index) in seven<span class="token punctuation">"</span></span> <span class="token attr-name">:key</span><span class="token attr-value"><span class="token punctuation attr-equals">=</span><span class="token punctuation">"</span>index<span class="token punctuation">"</span></span> <span class="token attr-name">:class</span><span class="token attr-value"><span class="token punctuation attr-equals">=</span><span class="token punctuation">"</span>&#123;today_class:today(one_day)&#125;<span class="token punctuation">"</span></span><span class="token punctuation">></span></span>&#123;&#123; one_day &#125;&#125;<span class="token tag"><span class="token tag"><span class="token punctuation">&lt;/</span>td</span><span class="token punctuation">></span></span>
   
 <span class="token tag"><span class="token tag"><span class="token punctuation">&lt;/</span>tr</span><span class="token punctuation">></span></span></code></pre>
-<p>首先是外层的tr，里面有一个for循环，它是以大数组为source来遍历渲染的，（看图片）这里有5个tr，代表大数组里有5个小数组，tr每次遍历都会生成一个tr，然后<strong>重点：它会去找tr双标签内有什么</strong>。发现里面有一个td，这个td又有一个for循环，它便会去执行它，这个td的source是以每一个小数组来遍历的，那再细分就是小数组的每个数据one_day，也就是一个小数组有7个数据，它就会遍历7次，就会有7个td，到这里还没有完，td双标签内还有「one_day」它就是每个数据，可以理解为一开始生成的都是框架，因为有数据只会生成框架，不写上数据它只会生成有多少个框架，数据还没有，这个「one_day」就代表把每个数据都放进对应的td里面，就呈现出图片的样式了</p>
+<p>首先是外层的tr，里面有一个for循环，它是以大数组为source来遍历渲染的，（看图片）这里有5个tr，代表大数组里有5个小数组，tr每次遍历都会生成一个tr，然后<strong>重点：它会去找tr双标签内有什么</strong>。</p>
+<p>发现里面有一个td，这个td又有一个for循环，它便会去执行它，这个td的source是以每一个小数组来遍历的，那再细分就是小数组的每个数据one_day，也就是一个小数组有7个数据，它就会遍历7次，就会有7个td，到这里还没有完。</p>
+<p>td双标签内还有「one_day」它就是每个数据，可以理解为一开始生成的都是框架，因为有数据只会生成框架，不写上数据它只会生成有多少个框架，数据还没有，这个「one_day」就代表把每个数据都放进对应的td里面，就呈现出图片的样式了</p>
 <h2 id="关于「高亮显示当天」的小细节">关于「高亮显示当天」的小细节</h2>
 <pre class="language-typescript" data-language="typescript"><code class="language-typescript"><span class="token keyword">function</span> <span class="token function">today</span><span class="token punctuation">(</span>val<span class="token operator">:</span> <span class="token builtin">number</span> <span class="token operator">|</span> <span class="token builtin">string</span><span class="token punctuation">)</span> <span class="token punctuation">&#123;</span>
    <span class="token comment">//年月必须是系统年月，不然会在下一年/月也显示高亮。日必须是当天 val就是每个td，循环时对比哪个td和系统日期一致，三者都满足则高亮显示</span>
    <span class="token keyword">return</span> val <span class="token operator">===</span> now<span class="token punctuation">.</span><span class="token function">getDate</span><span class="token punctuation">(</span><span class="token punctuation">)</span> <span class="token operator">&amp;&amp;</span> year<span class="token punctuation">.</span>value <span class="token operator">===</span> now<span class="token punctuation">.</span><span class="token function">getFullYear</span><span class="token punctuation">(</span><span class="token punctuation">)</span> <span class="token operator">&amp;&amp;</span> month<span class="token punctuation">.</span>value <span class="token operator">===</span> now<span class="token punctuation">.</span><span class="token function">getMonth</span><span class="token punctuation">(</span><span class="token punctuation">)</span>
    <span class="token punctuation">&#125;</span></code></pre>
-<p>这里要注意的是val它就是<code>「这一格里的内容」（数字或空字符串）</code>，td即可能是「数字」，也可能是「空格」，所以给TS两个类型（尽量不要用any），这样可以解决报错问题，还有直接return就行，不需要if。因为这串代码就是一个表达式，到:class那边会自动成true或false</p>
+<p>这里要注意的是val它就是<code>「这一格里的内容」（数字或空字符串）</code>，td即可能是「数字」，也可能是「空格」</p>
+<p>所以给TS两个类型（尽量不要用any），这样可以解决报错问题，还有直接return就行，不需要if。因为这串代码就是一个表达式，到:class那边会自动成true或false</p>
 <h2 id="坑点：for循环i的累加">坑点：for循环i的累加</h2>
 <p>起因是我当时刚把第二个computed写完，发现Vite页面一直再加载，我当时就感觉不对劲，关闭后就一直在查看，然后发现一个问题所在，看一下当时的代码</p>
 <pre class="language-vue" data-language="vue"><code class="language-vue">for (let i = 0; i &lt; dayArr.value.length; i = 7) &#123; 
     newList.push(dayArr.value.slice(i, i + 7)) 
 &#125;</code></pre>
-<p>看起来没什么问题一样，但问题就在 <code>i = 7</code>以前大部分人都是用的<code>i++</code>但这次是直接加7，我也是第一次用这种方式，问题在于i等于7了但是下一次它还是7，永远都不会改变，因为这里其实是一个「每轮循环结束后执行的语句」（用大久i++真忘了）想要保存，就必须<code>i += 7</code>这样 i 就不会一直等于7，这里还要说一下里面的slice的 i+7 不会影响 i 的数据，只是让它每次截取7个数据而已，当数据不够7个时，就会把剩下的数据打包，不需要担心它会因为不满7个而报错</p>
+<p>看起来没什么问题一样，但问题就在 <code>i = 7</code>以前大部分人都是用的<code>i++</code>但这次是直接加7，我也是第一次用这种方式，问题在于i等于7了但是下一次它还是7，永远都不会改变</p>
+<p>因为这里其实是一个「每轮循环结束后执行的语句」（用大久i++真忘了）想要保存，就必须<code>i += 7</code>这样 i 就不会一直等于7，这里还要说一下里面的slice的 i+7 不会影响 i 的数据，只是让它每次截取7个数据而已，当数据不够7个时，就会把剩下的数据打包，不需要担心它会因为不满7个而报错</p>
 <p>ps: i =7 和 i + 7 都是错误的，不同在第一个永远等于7，第二个加了没保存</p>
 
 </div>

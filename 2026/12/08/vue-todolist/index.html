@@ -1,0 +1,313 @@
+<!DOCTYPE html>
+<html lang="en" class="light">
+<head>
+  <meta charset="utf-8">
+  
+  <title>
+    
+    关于Vue-todot中的新写法?!
+    
+  </title>
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+  <link rel="me" href="https://mas.uniiem.com/@mizore" />
+  
+<link rel="stylesheet" href="/css/prism/material-light.css">
+
+  
+<link rel="stylesheet" href="/css/prism/material-dark.css">
+
+  
+<link rel="stylesheet" href="/css/style.css">
+
+  
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=JetBrains+Mono&family=Noto+Sans+SC:wght@300&display=swap.css">
+
+  
+<link rel="stylesheet" href="/iconfont/iconfont.css">
+
+<meta name="generator" content="Hexo 8.1.2"><link rel="alternate" href="/atom.xml" title="interaktor's Blog" type="application/atom+xml">
+</head>
+<script>
+  function setIsNight(isNight) {
+    localStorage.setItem('isNight', isNight)
+  }
+
+  function getIsNight() {
+    return localStorage.getItem('isNight')
+  }
+
+  function switchTheme() {
+    let isNight = getIsNight()
+    if (isNight === 'false') {
+      document.documentElement.className = 'dark'
+      document.getElementsByClassName('theme-switcher')[0].textContent = '🌙'
+      setIsNight('true')
+    } else {
+      document.documentElement.className = 'light'
+      document.getElementsByClassName('theme-switcher')[0].textContent = '☀️'
+      setIsNight('false')
+    }
+  }
+
+  let isNight = getIsNight()
+  if (isNight == null) {
+    isNight = 'false'
+    setIsNight('false')
+  }
+  if (isNight === 'false') {
+    document.documentElement.className = 'light'
+  } else {
+    document.documentElement.className = 'dark'
+  }
+</script>
+
+<body>
+  <div class="show-area">
+    <header>
+  <ul class="nav">
+    <li class="nav-child">
+      <a href="/">首页</a>
+    </li>
+    <li class="nav-child">
+      <a href="/categories">分类</a>
+    </li>
+    <li class="nav-child">
+      <a href="/tags">标签</a>
+    </li>
+    <li class="nav-child">
+      <a href="/about">关于</a>
+    </li>
+    <li class="nav-child">
+      <a href="/collection">收藏</a>
+    </li>
+  </ul>
+  <div class="theme-switcher" onclick="switchTheme()">☀️</div>
+  <script>
+    if (isNight === 'false') {
+      document.getElementsByClassName('theme-switcher')[0].textContent = '☀️'
+    } else {
+      document.getElementsByClassName('theme-switcher')[0].textContent = '🌙'
+    }
+  </script>
+</header>
+    <main class="main-body">
+  <div class="toc-container">
+    <div class="toc-toggle">
+      <i id="toc-b-icon" class="iconfont icon-liebiao-01" onclick="toggleShow()"></i>
+    </div>
+    <ol class="toc"><li class="toc-item toc-level-2"><a class="toc-link" href="#%E5%89%8D%E8%A8%80"><span class="toc-number">1.</span> <span class="toc-text">前言</span></a></li><li class="toc-item toc-level-2"><a class="toc-link" href="#%E6%B7%BB%E5%8A%A0-list-%E7%9A%84%E5%BC%B9%E7%AA%97%E5%92%8C%E6%B7%BB%E5%8A%A0%E6%95%B0%E6%8D%AE"><span class="toc-number">2.</span> <span class="toc-text">添加 list 的弹窗和添加数据</span></a></li><li class="toc-item toc-level-2"><a class="toc-link" href="#%E6%98%BE%E7%A4%BA%E5%8F%B3%E4%BE%A7%E4%BF%A1%E6%81%AF"><span class="toc-number">3.</span> <span class="toc-text">显示右侧信息</span></a></li><li class="toc-item toc-level-2"><a class="toc-link" href="#%E5%85%B3%E4%BA%8E%E5%88%A0%E9%99%A4%E6%95%B0%E6%8D%AE%E7%9A%84%E6%96%B9%E6%B3%95"><span class="toc-number">4.</span> <span class="toc-text">关于删除数据的方法</span></a></li><li class="toc-item toc-level-2"><a class="toc-link" href="#%E6%9C%AC%E5%9C%B0%E5%AD%98%E5%82%A8%EF%BC%9A%E8%AF%BB%E5%8F%96%E7%9A%84%E9%A1%BA%E5%BA%8F%E4%B8%8D%E8%83%BD%E9%94%99"><span class="toc-number">5.</span> <span class="toc-text">本地存储：读取的顺序不能错</span></a></li><li class="toc-item toc-level-2"><a class="toc-link" href="#%E4%B8%80%E4%B8%AA-watch-%E5%B0%B1%E5%8F%AF%E4%BB%A5%E7%AE%A1%E7%90%86-%E5%A2%9E%E5%88%A0%E6%94%B9"><span class="toc-number">6.</span> <span class="toc-text">一个 watch 就可以管理 增删改</span></a></li></ol>
+  </div>
+  
+  <script>
+    var show = false
+    function toggleShow() {
+      if (show) {
+        document.getElementsByClassName('toc')[0].className = 'toc'
+        document.getElementById('toc-b-icon').className = 'iconfont icon-liebiao-01'
+      } else {
+        document.getElementsByClassName('toc')[0].className = 'toc show'
+        document.getElementById('toc-b-icon').className = 'iconfont icon-quxiao-01'
+      }
+      show = !show
+    }
+    document.getElementsByClassName('toc')[0].onclick = toggleShow
+  </script>
+  
+  <div class="article-header">
+    <h1 class="article-title">关于Vue-todot中的新写法?!</h1>
+    <div class="article-details">
+      <div class="article-post-date"><span>Posted at </span> 2026-12-08</div>
+      <div class="article-tags">
+        
+        <a href="/tags/Study">#Study</a>
+        
+        <a href="/tags/WebDev">#WebDev</a>
+        
+        <a href="/tags/Vue3">#Vue3</a>
+        
+      </div>
+    </div>
+  </div>
+  <div class="article">
+  
+  <h2 id="前言">前言</h2>
+<p>以前写过一篇 JS 版的 Todo，当时觉得那样挺正常——拿 DOM、改 DOM，一眼就能看到自己在干什么。</p>
+<p>直到我用 Vue 重写了一遍，还加了新功能，才发现不是那么回事。刚上手的时候还很不习惯，总觉得 JS 那种&quot;直接抓元素改&quot;更直观；真正让我改观的是<code>watch</code> ——我原本以为要写四份保存逻辑，结果一个监听全管了。</p>
+<p>这篇不写教程，只写我卡住的地方： 我当时怎么想的、错在哪、后来怎么通的 。代码只贴关键几行，不是整个模块，顺序也不分先后。</p>
+<h2 id="添加-list-的弹窗和添加数据">添加 list 的弹窗和添加数据</h2>
+<p>这次跟以前最大的不同是加了个弹窗：点 add Task，弹出来，输完点 OK 才加进列表。</p>
+<p>功能分在两个文件里：<code>TaskModal.vue</code> 负责&quot;收集输入&quot;，<code>Todo.vue</code> 负责&quot;接收并塞进数组&quot;。</p>
+<p>TaskModal.vue 里有个细节值得说——我没有在按钮上直接写 emit，而是包了一层函数：</p>
+<pre class="language-vue" data-language="vue"><code class="language-vue"><span class="token tag"><span class="token tag"><span class="token punctuation">&lt;</span>button</span> <span class="token attr-name">@click</span><span class="token attr-value"><span class="token punctuation attr-equals">=</span><span class="token punctuation">"</span>sendData<span class="token punctuation">"</span></span><span class="token punctuation">></span></span>OK<span class="token tag"><span class="token tag"><span class="token punctuation">&lt;/</span>button</span><span class="token punctuation">></span></span>
+
+<span class="token tag"><span class="token tag"><span class="token punctuation">&lt;</span>script</span> <span class="token attr-name">setup</span> <span class="token attr-name">lang</span><span class="token attr-value"><span class="token punctuation attr-equals">=</span><span class="token punctuation">'</span>ts<span class="token punctuation">'</span></span><span class="token punctuation">></span></span><span class="token script"><span class="token language-javascript">
+<span class="token keyword">const</span> emit <span class="token operator">=</span> defineEmits<span class="token operator">&lt;</span><span class="token punctuation">&#123;</span><span class="token literal-property property">submit</span><span class="token operator">:</span><span class="token punctuation">[</span>data<span class="token operator">:</span><span class="token punctuation">&#123;</span><span class="token literal-property property">title</span><span class="token operator">:</span>any<span class="token punctuation">;</span>info<span class="token operator">:</span>any<span class="token punctuation">&#125;</span><span class="token punctuation">]</span><span class="token punctuation">&#125;</span><span class="token operator">></span><span class="token punctuation">(</span><span class="token punctuation">)</span>
+<span class="token keyword">const</span> title <span class="token operator">=</span> <span class="token function">ref</span><span class="token punctuation">(</span><span class="token string">''</span><span class="token punctuation">)</span>
+<span class="token keyword">const</span> info <span class="token operator">=</span> <span class="token function">ref</span><span class="token punctuation">(</span><span class="token string">''</span><span class="token punctuation">)</span>
+
+<span class="token keyword">const</span> <span class="token function-variable function">sendData</span> <span class="token operator">=</span> <span class="token punctuation">(</span><span class="token punctuation">)</span> <span class="token operator">=></span><span class="token punctuation">&#123;</span>
+    <span class="token function">emit</span><span class="token punctuation">(</span><span class="token string">'submit'</span><span class="token punctuation">,</span><span class="token punctuation">&#123;</span> <span class="token literal-property property">title</span><span class="token operator">:</span> title<span class="token punctuation">.</span>value<span class="token punctuation">,</span> <span class="token literal-property property">info</span><span class="token operator">:</span> info<span class="token punctuation">.</span>value <span class="token punctuation">&#125;</span><span class="token punctuation">)</span>
+<span class="token punctuation">&#125;</span>
+</span></span><span class="token tag"><span class="token tag"><span class="token punctuation">&lt;/</span>script</span><span class="token punctuation">></span></span></code></pre>
+<p>因为这次不只是&quot;通知一下&quot;，还要 带着数据走 。把 emit 包成函数，数据才好组装。</p>
+<p>这里我踩了一个很蠢的坑：第一版我写的是<code>emit('submit', { title, info })</code> ，也就是直接把手上的两个 ref 塞进去了。父组件打印出来一看——<code>[object Object]</code> ，根本不是文字。</p>
+<p>原因就是那句话： ref 在模板里会自动解包，在脚本里必须手动<code>.value</code> 。</p>
+<p><code>Todo.vue</code> 那边接收的时候也一样，参数是按&quot;一个对象&quot;来收的，所以要用<code>data</code> 接住再拆开用：</p>
+<pre class="language-typescript" data-language="typescript"><code class="language-typescript"><span class="token keyword">function</span> <span class="token function">submit</span><span class="token punctuation">(</span>data<span class="token operator">:</span><span class="token punctuation">&#123;</span>title<span class="token operator">:</span><span class="token builtin">any</span><span class="token punctuation">;</span>info<span class="token operator">:</span><span class="token builtin">any</span><span class="token punctuation">&#125;</span><span class="token punctuation">)</span> <span class="token punctuation">&#123;</span>
+    model_isShow<span class="token punctuation">.</span>value <span class="token operator">=</span> <span class="token boolean">false</span>   <span class="token comment">// 顺便关弹窗</span>
+    tasks<span class="token punctuation">.</span>value<span class="token punctuation">.</span><span class="token function">push</span><span class="token punctuation">(</span><span class="token punctuation">&#123;</span>
+        id<span class="token operator">:</span> crypto<span class="token punctuation">.</span><span class="token function">randomUUID</span><span class="token punctuation">(</span><span class="token punctuation">)</span><span class="token punctuation">,</span> done<span class="token operator">:</span><span class="token boolean">false</span><span class="token punctuation">,</span>
+        title<span class="token operator">:</span> data<span class="token punctuation">.</span>title<span class="token punctuation">,</span> info<span class="token operator">:</span> data<span class="token punctuation">.</span>info<span class="token punctuation">,</span>
+        date<span class="token operator">:</span> <span class="token template-string"><span class="token template-punctuation string">`</span><span class="token interpolation"><span class="token interpolation-punctuation punctuation">$&#123;</span>monthArr<span class="token punctuation">[</span>month<span class="token punctuation">]</span><span class="token interpolation-punctuation punctuation">&#125;</span></span><span class="token string"> </span><span class="token interpolation"><span class="token interpolation-punctuation punctuation">$&#123;</span>day<span class="token interpolation-punctuation punctuation">&#125;</span></span><span class="token template-punctuation string">`</span></span><span class="token punctuation">,</span> favorites<span class="token operator">:</span><span class="token boolean">false</span>
+    <span class="token punctuation">&#125;</span><span class="token punctuation">)</span>
+<span class="token punctuation">&#125;</span></code></pre>
+<p>关弹窗这件事我放在父组件做，没让子组件去改<code>false</code> ——子组件只负责&quot;通知&quot;，改不改父组件自己说了算。</p>
+<h2 id="显示右侧信息">显示右侧信息</h2>
+<p>这块区域很大，我一开始以为要搞路由跳转，或者另开一个页面。</p>
+<p>其实完全不用。 点一下，把那一条数据存起来，右边直接用就行。</p>
+<pre class="language-typescript" data-language="typescript"><code class="language-typescript"><span class="token operator">&lt;</span><span class="token operator">!</span><span class="token operator">--</span> 左边：点标题时把当前这条存起来 <span class="token operator">--</span><span class="token operator">></span>
+<span class="token operator">&lt;</span>a href<span class="token operator">=</span><span class="token string">"javascript:;"</span> <span class="token decorator"><span class="token at operator">@</span><span class="token function">click</span></span><span class="token operator">=</span><span class="token string">"title(task)"</span><span class="token operator">></span><span class="token punctuation">&#123;</span><span class="token punctuation">&#123;</span> task<span class="token punctuation">.</span>title <span class="token punctuation">&#125;</span><span class="token punctuation">&#125;</span><span class="token operator">&lt;</span><span class="token operator">/</span>a<span class="token operator">></span>
+
+<span class="token keyword">let</span> active_task <span class="token operator">=</span> <span class="token function">ref</span><span class="token punctuation">(</span><span class="token punctuation">)</span>
+
+<span class="token keyword">function</span> <span class="token function">title</span><span class="token punctuation">(</span>task<span class="token operator">:</span><span class="token builtin">any</span><span class="token punctuation">)</span> <span class="token punctuation">&#123;</span>
+    active_task<span class="token punctuation">.</span>value <span class="token operator">=</span> task
+<span class="token punctuation">&#125;</span></code></pre>
+<p>这里我犯了两个错。</p>
+<p>第一个：忘了<code>.value</code> 。 写成<code>active_task = task</code> ，看着好像赋值成功了，其实只是把手上的变量换了个指向，Vue 根本不知道有改过，右侧纹丝不动。</p>
+<p>第二个：页面一刷新就白屏。 因为一开始<code>active_task</code> 是空的，而模板里已经在读<code>active_task.info</code> 了——等于对着空气取属性。</p>
+<p>所以右边每个要显示的地方都得先问一句&quot;有没有&quot;：</p>
+<pre class="language-markup" data-language="markup"><code class="language-markup"><span class="token tag"><span class="token tag"><span class="token punctuation">&lt;</span>span</span> <span class="token attr-name">v-if</span><span class="token attr-value"><span class="token punctuation attr-equals">=</span><span class="token punctuation">"</span>active_task != null<span class="token punctuation">"</span></span><span class="token punctuation">></span></span>&#123;&#123; active_task.title &#125;&#125;<span class="token tag"><span class="token tag"><span class="token punctuation">&lt;/</span>span</span><span class="token punctuation">></span></span>
+<span class="token tag"><span class="token tag"><span class="token punctuation">&lt;</span>span</span> <span class="token attr-name">v-if</span><span class="token attr-value"><span class="token punctuation attr-equals">=</span><span class="token punctuation">"</span>active_task != null<span class="token punctuation">"</span></span><span class="token punctuation">></span></span>&#123;&#123; active_task.info &#125;&#125;<span class="token tag"><span class="token tag"><span class="token punctuation">&lt;/</span>span</span><span class="token punctuation">></span></span>
+<span class="token tag"><span class="token tag"><span class="token punctuation">&lt;</span>button</span> <span class="token attr-name">v-show</span><span class="token attr-value"><span class="token punctuation attr-equals">=</span><span class="token punctuation">"</span>active_task != null<span class="token punctuation">"</span></span> <span class="token attr-name">@click</span><span class="token attr-value"><span class="token punctuation attr-equals">=</span><span class="token punctuation">"</span>del()<span class="token punctuation">"</span></span><span class="token punctuation">></span></span>Delete<span class="token tag"><span class="token tag"><span class="token punctuation">&lt;/</span>button</span><span class="token punctuation">></span></span></code></pre>
+<p>顺带说一句，你现在如果看我代码，会发现我存了两个变量：<code>active_task</code> 和<code>del_now</code> ，内容一模一样。原因是删除那块我单独写的，懒得再传参，就多存了一份。 严格说这是重复的，后面可以合并 ，但当时想先把功能跑通。</p>
+<h2 id="关于删除数据的方法">关于删除数据的方法</h2>
+<p>以前用 JS 删东西，是拿到元素，<code>parentNode.removeChild</code> 。</p>
+<p>Vue 里不碰 DOM。要想清楚一件事： 删的不是页面上的那一行，是数组里的那一条。</p>
+<p>而<code>splice</code> 要的是 下标 ，我手里只有整条数据（<code>del_now</code> ）。所以需要一个东西帮我&quot;按 id 找位置&quot;：</p>
+<pre class="language-typescript" data-language="typescript"><code class="language-typescript"><span class="token keyword">function</span> <span class="token function">del</span><span class="token punctuation">(</span><span class="token punctuation">)</span> <span class="token punctuation">&#123;</span>
+    <span class="token comment">// 找到这条数据在数组里的位置</span>
+    <span class="token keyword">let</span> now <span class="token operator">=</span> tasks<span class="token punctuation">.</span>value<span class="token punctuation">.</span><span class="token function">findIndex</span><span class="token punctuation">(</span>item <span class="token operator">=></span> item<span class="token punctuation">.</span>id <span class="token operator">===</span> del_now<span class="token punctuation">.</span>value<span class="token punctuation">.</span>id<span class="token punctuation">)</span>
+    <span class="token comment">// 从那个位置删掉 1 条</span>
+    tasks<span class="token punctuation">.</span>value<span class="token punctuation">.</span><span class="token function">splice</span><span class="token punctuation">(</span>now<span class="token punctuation">,</span><span class="token number">1</span><span class="token punctuation">)</span>
+
+    active_task<span class="token punctuation">.</span>value <span class="token operator">=</span> <span class="token keyword">null</span>
+    del_now<span class="token punctuation">.</span>value <span class="token operator">=</span> <span class="token keyword">null</span>
+<span class="token punctuation">&#125;</span></code></pre>
+<p><code>findIndex</code> 就是挨个问：你的 id 是不是我要删的那个？是就返回位置，全都不是就返回<code>-1</code> 。</p>
+<p>注意一个细节：<code>tasks.value</code> 那里已经拆过一次包了，所以回调里的<code>item</code> 是数组里的普通对象， 不用再写<code>item.value.id</code> 。<code>.value</code> 只在最外层加一次。</p>
+<p>前面增、删、查都讲完了，最后剩「改」。改看起来最简单，但其实是我这次想得最久的一块，因为它牵连到「输入框该显示什么」和「数据什么时候才真正写回去」两个问题。</p>
+<p>一开始我想得很简单：右侧输入框直接<code>v-model</code> 绑到<code>active_task.title</code> 上，实时同步，连确定按钮都不用。</p>
+<p>结果一运行就发现不对： 我把输入框里的字全删光，整个输入框就消失了。</p>
+<p>我当时以为 v-model 有毛病，后来才想明白，根因不在绑定，而在我给输入框写的显示条件：</p>
+<pre class="language-vue" data-language="vue"><code class="language-vue"><span class="token comment">&lt;!-- 错：条件最终取的是 title 的值 --></span>
+<span class="token tag"><span class="token tag"><span class="token punctuation">&lt;</span>input</span> <span class="token attr-name">v-if</span><span class="token attr-value"><span class="token punctuation attr-equals">=</span><span class="token punctuation">"</span>active_task != null ? active_task.title : null<span class="token punctuation">"</span></span> <span class="token attr-name">v-model</span><span class="token attr-value"><span class="token punctuation attr-equals">=</span><span class="token punctuation">"</span>active_task.title<span class="token punctuation">"</span></span><span class="token punctuation">></span></span></code></pre>
+<p>这个<code>v-if</code> 的条件最终取到的是<code>active_task.title</code> 本身，不是 true/false。title 有内容时算真，title 变成空字符串<code>''</code> 时就算假，整个 input 直接被移除。 不是数据被删了，是我的条件把它藏起来了。</p>
+<p>既然实时同步这条路会让人不敢删字，我干脆换了个思路—— 草稿模式 ：输入框改的是一份临时的草稿，点 Change 才写回真正的数据。好处是改错了不点就行，跟很多笔记软件一样。</p>
+<p><strong>Todo.vue</strong></p>
+<pre class="language-vue" data-language="vue"><code class="language-vue"><span class="token tag"><span class="token tag"><span class="token punctuation">&lt;</span>template</span><span class="token punctuation">></span></span>
+  <span class="token comment">&lt;!-- 右区域 --></span>
+  <span class="token tag"><span class="token tag"><span class="token punctuation">&lt;</span>div</span> <span class="token attr-name">class</span><span class="token attr-value"><span class="token punctuation attr-equals">=</span><span class="token punctuation">"</span>todolist_info<span class="token punctuation">"</span></span><span class="token punctuation">></span></span>
+    <span class="token tag"><span class="token tag"><span class="token punctuation">&lt;</span>div</span> <span class="token attr-name">class</span><span class="token attr-value"><span class="token punctuation attr-equals">=</span><span class="token punctuation">"</span>task<span class="token punctuation">"</span></span><span class="token punctuation">></span></span>
+      <span class="token tag"><span class="token tag"><span class="token punctuation">&lt;</span>h1</span><span class="token punctuation">></span></span>Task:<span class="token tag"><span class="token tag"><span class="token punctuation">&lt;/</span>h1</span><span class="token punctuation">></span></span>
+      <span class="token comment">&lt;!-- 输入框绑定的是草稿，不是真正的数据 --></span>
+      <span class="token tag"><span class="token tag"><span class="token punctuation">&lt;</span>input</span> <span class="token attr-name">v-if</span><span class="token attr-value"><span class="token punctuation attr-equals">=</span><span class="token punctuation">"</span>active_task != null<span class="token punctuation">"</span></span> <span class="token attr-name">v-model</span><span class="token attr-value"><span class="token punctuation attr-equals">=</span><span class="token punctuation">"</span>change_title<span class="token punctuation">"</span></span><span class="token punctuation">></span></span>
+      <span class="token tag"><span class="token tag"><span class="token punctuation">&lt;</span>br</span><span class="token punctuation">></span></span>
+      <span class="token tag"><span class="token tag"><span class="token punctuation">&lt;</span>input</span> <span class="token attr-name">v-if</span><span class="token attr-value"><span class="token punctuation attr-equals">=</span><span class="token punctuation">"</span>active_task != null<span class="token punctuation">"</span></span> <span class="token attr-name">v-model</span><span class="token attr-value"><span class="token punctuation attr-equals">=</span><span class="token punctuation">"</span>change_info<span class="token punctuation">"</span></span><span class="token punctuation">></span></span>
+      <span class="token tag"><span class="token tag"><span class="token punctuation">&lt;</span>button</span> <span class="token attr-name">v-show</span><span class="token attr-value"><span class="token punctuation attr-equals">=</span><span class="token punctuation">"</span>active_task != null<span class="token punctuation">"</span></span> <span class="token attr-name">@click</span><span class="token attr-value"><span class="token punctuation attr-equals">=</span><span class="token punctuation">"</span>del()<span class="token punctuation">"</span></span><span class="token punctuation">></span></span>Delete<span class="token tag"><span class="token tag"><span class="token punctuation">&lt;/</span>button</span><span class="token punctuation">></span></span>
+      <span class="token tag"><span class="token tag"><span class="token punctuation">&lt;</span>button</span> <span class="token attr-name">v-show</span><span class="token attr-value"><span class="token punctuation attr-equals">=</span><span class="token punctuation">"</span>active_task != null<span class="token punctuation">"</span></span> <span class="token attr-name">@click</span><span class="token attr-value"><span class="token punctuation attr-equals">=</span><span class="token punctuation">"</span>cha()<span class="token punctuation">"</span></span><span class="token punctuation">></span></span>Change<span class="token tag"><span class="token tag"><span class="token punctuation">&lt;/</span>button</span><span class="token punctuation">></span></span>
+    <span class="token tag"><span class="token tag"><span class="token punctuation">&lt;/</span>div</span><span class="token punctuation">></span></span>
+  <span class="token tag"><span class="token tag"><span class="token punctuation">&lt;/</span>div</span><span class="token punctuation">></span></span>
+<span class="token tag"><span class="token tag"><span class="token punctuation">&lt;/</span>template</span><span class="token punctuation">></span></span>
+
+<span class="token tag"><span class="token tag"><span class="token punctuation">&lt;</span>script</span> <span class="token attr-name">setup</span> <span class="token attr-name">lang</span><span class="token attr-value"><span class="token punctuation attr-equals">=</span><span class="token punctuation">'</span>ts<span class="token punctuation">'</span></span><span class="token punctuation">></span></span><span class="token script"><span class="token language-javascript">
+  <span class="token comment">//修改用的两个草稿变量</span>
+  <span class="token keyword">let</span> change_title <span class="token operator">=</span> <span class="token function">ref</span><span class="token punctuation">(</span><span class="token punctuation">)</span>
+  <span class="token keyword">let</span> change_info <span class="token operator">=</span> <span class="token function">ref</span><span class="token punctuation">(</span><span class="token punctuation">)</span>
+
+  <span class="token comment">//点击title时，除了记录当前任务，还要把草稿填上它现在的值</span>
+  <span class="token keyword">function</span> <span class="token function">title</span><span class="token punctuation">(</span><span class="token parameter"><span class="token literal-property property">task</span><span class="token operator">:</span>any</span><span class="token punctuation">)</span> <span class="token punctuation">&#123;</span>
+    active_task<span class="token punctuation">.</span>value <span class="token operator">=</span> task
+    del_now<span class="token punctuation">.</span>value <span class="token operator">=</span> task
+
+    <span class="token comment">//重点：这里把当前任务的值填进草稿</span>
+    change_title<span class="token punctuation">.</span>value <span class="token operator">=</span> task<span class="token punctuation">.</span>title
+    change_info<span class="token punctuation">.</span>value  <span class="token operator">=</span> task<span class="token punctuation">.</span>info
+  <span class="token punctuation">&#125;</span>
+
+  <span class="token comment">//点Change才真正写回数据</span>
+  <span class="token keyword">function</span> <span class="token function">cha</span><span class="token punctuation">(</span><span class="token punctuation">)</span><span class="token punctuation">&#123;</span>
+    active_task<span class="token punctuation">.</span>value<span class="token punctuation">.</span>title <span class="token operator">=</span> change_title<span class="token punctuation">.</span>value
+    active_task<span class="token punctuation">.</span>value<span class="token punctuation">.</span>info  <span class="token operator">=</span> change_info<span class="token punctuation">.</span>value
+  <span class="token punctuation">&#125;</span>
+</span></span><span class="token tag"><span class="token tag"><span class="token punctuation">&lt;/</span>script</span><span class="token punctuation">></span></span></code></pre>
+<p>这里<code>title()</code> 里那两行填充是整段的关键，它一次性解决了两个 bug：</p>
+<ol>
+<li>切换任务时上一个没输完的字会残留。 比如我在 A 的输入框打了一半没点 Change，转手去点 B，输入框里还是 A 的字。因为草稿变量是共用的，没人更新它。现在每次点任务都会重新填草稿，A 的内容自然被 B 覆盖。</li>
+<li>只改 title，会把 info 清空。 如果草稿一开始是空的，我在<code>cha()</code> 里无条件执行<code>active_task.info = change_info.value</code> ，那就等于把原来的 info 抹成空。现在草稿一进来就是原值，不动它就等于没改。<br>
+顺带一个好处：输入框终于能正常显示原有的内容了，不用再拿<code>placeholder</code> 借位显示。</li>
+</ol>
+<h2 id="本地存储：读取的顺序不能错">本地存储：读取的顺序不能错</h2>
+<p>前面所有功能在刷新后都会清空，所以要存到 localStorage。这里只能存字符串，所以用<code>JSON.stringify</code> 打包、<code>JSON.parse</code> 解包，这个跟 JS 一样。</p>
+<p>真正踩坑的是 读取的顺序 。</p>
+<p>我第一版的写法是：先有默认数据，然后如果发现本地有存档，就<code>push</code> 进去。结果是——默认的那条永远在，存档又叠上来，每刷新一次就多一份，数据越存越乱。</p>
+<p>正确的思路是 二选一，不是叠加 ：<br>
+有存档 —&gt; 整个顶替默认数据；没存档 —&gt; 才用默认数据。</p>
+<p><strong>useTodo.ts</strong></p>
+<pre class="language-TypeScript" data-language="TypeScript"><code class="language-TypeScript">import &#123;ref,watch&#125; from &#39;vue&#39;
+export default function() &#123;
+    &#x2F;&#x2F;默认数据（留一条假的，不然 TS 会把空数组推断成 never[]）
+  	&#x2F;&#x2F;这里还可以用interface来定义
+    const tasks &#x3D; ref([
+        &#123;id:crypto.randomUUID(),done:false,title:&#39;study&#39;,info:&#39;information&#39;,date:&#39;today&#39;,favorites:true&#125;
+    ])
+
+    &#x2F;&#x2F;刷新时检测是否有本地存档：有就整个顶替，没有就保留默认
+    if(localStorage.getItem(&#39;todo&#39;)) &#123;
+        let data:any &#x3D; localStorage.getItem(&#39;todo&#39;)
+        let localStorage_todo &#x3D; JSON.parse(data)
+        tasks.value &#x3D; localStorage_todo
+    &#125;
+    
+    &#x2F;&#x2F;watch 监听 tasks，一变就整个重新存一遍
+    watch(tasks,(newVal,oldVal)&#x3D;&gt;&#123;
+        localStorage.setItem(&#39;todo&#39;,JSON.stringify(tasks.value))
+    &#125;,&#123;deep:true&#125;)
+    
+    return &#123;tasks&#125;
+&#125;</code></pre>
+<h2 id="一个-watch-就可以管理-增删改">一个 watch 就可以管理 增删改</h2>
+<p>我一开始的想法是：添加的时候存一次，删除的时候存一次，勾选的时候存一次，收藏的时候再存一次。写到一半就乱了——要改的地方太多，将来加功能还得记得补，漏一处就是 bug。</p>
+<p>后来改成用<code>watch</code> ： 不管是谁改的，数组一变就存 。</p>
+<p>这里有个必须加的配置：<code>deep: true</code> 。</p>
+<p>因为<code>push</code> 、<code>splice</code> 、<code>task.done = true</code> 这些都属于 改数组内部 ，不是&quot;换掉整个数组&quot;。不加<code>deep</code> ，watch 只能听到<code>tasks.value = 新数组</code> 这种整体替换，里面的增删改它一概不知道。我第一次写完没加，添加了任务刷新就没了，一加上就正常了。</p>
+<p>还有一件事当时让我挺惊讶的： 我根本没给删除写存储代码，删除后刷新居然也真的消失了。</p>
+<p>原因是<code>localStorage</code> 压根没有&quot;删除某一条&quot;这种能力。<code>setItem</code> 是 覆盖 ，不是追加。我存的是「整个数组的最新快照」，删掉一条之后数组变了 → watch 触发 → 用新快照把旧的整条字符串盖掉。快照里没有那条，看上去就等于删了。</p>
+<p>说白了： 我从来没有&quot;删除存储里的数据&quot;，我只是把整盘菜重新端了一遍，而那盘菜里已经没有那道菜了。</p>
+
+</div>
+  <o3o key="mizore" api="https://o3o.mizore.site:2333"></o3o>
+  
+<script src="/o3o/o3o.js"></script>
+
+  
+<link rel="stylesheet" href="/css/o3o.css">
+
+</main>
+    <footer>
+  <div class="footer-info">© 2026 interaktor | Powered by <a target="_blank" rel="noopener" href="https://hexo.io/">Hexo</a> | Theme <a
+      target="_blank" rel="noopener" href="https://github.com/mizoreyo/hexo-theme-insnow">Insnow</a></div>
+  <div class="footer-info">
+    
+    <a class="footer-i" target="_blank" rel="noopener" href="https://github.com/interaktor"><i class="iconfont icon-github-fill"></i></a>
+    <a class="footer-i" href="/atom.xml"><i class="iconfont icon-rss"></i></a>
+    
+  </div>
+</footer>
+
+  </div>
+</body>
+
+
+</html>

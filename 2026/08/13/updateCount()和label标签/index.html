@@ -132,7 +132,9 @@
   <div class="article">
   
   <h2 id="核心统计函数：updateCount">核心统计函数：updateCount()</h2>
-<p>想要在TodoList里面实现「active」「completed」这两个状态的计数系统的话，一般来说有两种选择，第一个就是声明一个变量，然后在增加，删除，选择时进行加减的操作，但是这样会有一个很致命的问题，就是在增加或减少时，你必须记得它的位置和逻辑，每添加一个你就要会思考一次，一旦增减变多，事件就会变得很乱，脑子也容易宕机<br>所以这里有一个新方法，就是在JS中创建一个函数，名称updateCount，原理就是每次有增减等操作时List会发生改变的时候，就让这个函数执行一次，函数内是动态获取的，每次执行都会获取最新的数量</p>
+<p>想要在TodoList里面实现「active」「completed」这两个状态的计数系统的话，一般来说有两种选择，第一个就是声明一个变量，然后在增加，删除，选择时进行加减的操作</p>
+<p>但是这样会有一个很致命的问题，就是在增加或减少时，你必须记得它的位置和逻辑，每添加一个你就要会思考一次，一旦增减变多，事件就会变得很乱，脑子也容易宕机</p>
+<p>所以这里有一个新方法，就是在JS中创建一个函数，名称updateCount，原理就是每次有增减等操作时List会发生改变的时候，就让这个函数执行一次，函数内是动态获取的，每次执行都会获取最新的数量</p>
 <pre class="language-javascript" data-language="javascript"><code class="language-javascript"><span class="token comment">//updateCount函数讲解</span>
 <span class="token keyword">function</span> <span class="token function">updateCount</span><span class="token punctuation">(</span><span class="token punctuation">)</span> <span class="token punctuation">&#123;</span>
 	<span class="token comment">//1.先获取所有的list</span>
@@ -149,13 +151,13 @@
 	completed_conut<span class="token punctuation">.</span>innerHTML <span class="token operator">=</span> completed<span class="token punctuation">;</span>
 <span class="token punctuation">&#125;</span></code></pre>
 <h2 id="HTML-label-标签的绑定机制">HTML <code>&lt;label&gt;</code> 标签的绑定机制</h2>
-<p>label这个标签在基础HTML中就学过的，它的原理是让两个元素「绑定」在一起，最常用的是让input和内容进行绑定，「当点击内容的时候，这个input也会触发，当前点击input，文字也可以进行相应的处理」，它可以让两个元素绑定之后，我们只需要处理其中一个关键的元素就可以控制另一个元素</p>
-<pre class="language-javascript" data-language="javascript"><code class="language-javascript"><span class="token operator">&lt;</span>label<span class="token operator">></span>
-	<span class="token operator">&lt;</span>input type<span class="token operator">=</span><span class="token string">'checkbox'</span><span class="token operator">></span>
-	<span class="token operator">&lt;</span>p<span class="token operator">></span>我是内容<span class="token operator">&lt;</span><span class="token operator">/</span>p<span class="token operator">></span>
-<span class="token operator">&lt;</span><span class="token operator">/</span>label<span class="token operator">></span>
-
-<span class="token comment">//1.用JS来处理，当我点击了当前input后，我就让旁边这个p，把它的样式之类的进行改变</span>
+<p>label这个标签在基础HTML中就学过的，它的原理是让两个元素「绑定」在一起，最常用的是让input和内容进行绑定</p>
+<p>「当点击内容的时候，这个input也会触发，当前点击input，文字也可以进行相应的处理」，它可以让两个元素绑定之后，我们只需要处理其中一个关键的元素就可以控制另一个元素</p>
+<pre class="language-markup" data-language="markup"><code class="language-markup"><span class="token tag"><span class="token tag"><span class="token punctuation">&lt;</span>label</span><span class="token punctuation">></span></span>
+	<span class="token tag"><span class="token tag"><span class="token punctuation">&lt;</span>input</span> <span class="token attr-name">type</span><span class="token attr-value"><span class="token punctuation attr-equals">=</span><span class="token punctuation">'</span>checkbox<span class="token punctuation">'</span></span><span class="token punctuation">></span></span>
+	<span class="token tag"><span class="token tag"><span class="token punctuation">&lt;</span>p</span><span class="token punctuation">></span></span>我是内容<span class="token tag"><span class="token tag"><span class="token punctuation">&lt;/</span>p</span><span class="token punctuation">></span></span>
+<span class="token tag"><span class="token tag"><span class="token punctuation">&lt;/</span>label</span><span class="token punctuation">></span></span></code></pre>
+<pre class="language-javascript" data-language="javascript"><code class="language-javascript"><span class="token comment">//1.用JS来处理，当我点击了当前input后，我就让旁边这个p，把它的样式之类的进行改变</span>
 <span class="token keyword">if</span><span class="token punctuation">(</span>e<span class="token punctuation">.</span>target<span class="token punctuation">.</span>tagName <span class="token operator">===</span> <span class="token string">'INPUT'</span><span class="token punctuation">)</span> <span class="token punctuation">&#123;</span>
 	<span class="token comment">//2.把这个p先拿过来，存在一个变量里</span>
 	<span class="token keyword">let</span> current_p <span class="token operator">=</span> e<span class="token punctuation">.</span>target<span class="token punctuation">.</span>nextElementSibling<span class="token punctuation">;</span>

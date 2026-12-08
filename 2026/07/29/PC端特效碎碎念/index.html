@@ -130,37 +130,43 @@
   <div class="article">
   
   <h2 id="缓动动画公式解析">缓动动画公式解析</h2>
-<p>我们可以让动画有一般二种效果<br><br>
-<strong>1.匀速动画</strong>：这种动画就是速度一直都是一样的，也就是（当前物体位置 + 固定值）就可以实现的动画<br><br>
-<strong>2.缓动动画</strong>：缓动动画它的速度是从高到低，就是刚开始是走10步，然后是走9步，再到走8步，依次变小，这里我们要用一个公式「(目标位置 - 物体当前位置) / 步长数 」<br></p>
+<p>我们可以让动画有一般二种效果</p>
+<p>1.匀速动画：这种动画就是速度一直都是一样的，也就是（当前物体位置 + 固定值）就可以实现的动画</p>
+<p>2.缓动动画**：缓动动画它的速度是从高到低，就是刚开始是走10步，然后是走9步，再到走8步，依次变小，这里我们要用一个公式「(目标位置 - 物体当前位置) / 步长数 」</p>
 <pre class="language-bash" data-language="bash"><code class="language-bash">步长数：它的作用是决定动画的“平滑度”和“快慢节奏”
 数值越小‌（如 <span class="token number">2</span>-5）：每一步迈得越大，动画越快，减速效果不明显，甚至显得突兀。
 ‌数值越大‌（如 <span class="token number">20</span>-50）：每一步迈得越小，动画越慢，减速过程越细腻平滑，但到达目标所需的时间越长。</code></pre>
-<p>(1)这里要注意，假设我们要去500px的目标，但是我们物体最终到达的是490多，而且步长数越大，这个数就越小<br>
+<ol>
+<li>
+<p>这里要注意，假设我们要去500px的目标，但是我们物体最终到达的是490多，而且步长数越大，这个数就越小<br>
 这时，我们需要解决一个小数的问题，因为每次除都会有残留小数，需要把这个公式取整，需要用到Math.ceil()<br>
-Math.ceil((目标位置 - 物体当前位置) / 步长数 )这样无论步长是多少，最终都是500的位置<br><br>
-(2)如果我们有倒退呢？假设有一个回到300px位置的按钮，我们上面的公式可以正常回去，但是又会出现一个新的问题，那就是倒退回去的值是在310多，和上一个问题一样了，这是因为我们ceil是往大了取，我们倒退的话，就会往大的值方向去取，导致到最后出现小数时（如：-8.1和-9）它会取8.1，但是我们是往后走，你取8.1就是往前的方向了，这就完全不对了，这里我们要用到Math.floor()， 我们不必分开写，只需要一个判断<br></p>
+Math.ceil((目标位置 - 物体当前位置) / 步长数 )这样无论步长是多少，最终都是500的位置</p>
+</li>
+<li>
+<p>如果我们有倒退呢？假设有一个回到300px位置的按钮，我们上面的公式可以正常回去，但是又会出现一个新的问题，那就是倒退回去的值是在310多，和上一个问题一样了，这是因为我们ceil是往大了取，我们倒退的话，就会往大的值方向去取，导致到最后出现小数时（如：-8.1和-9）它会取8.1，但是我们是往后走，你取8.1就是往前的方向了，这就完全不对了，这里我们要用到Math.floor()， 我们不必分开写，只需要一个判断</p>
+</li>
+</ol>
 <pre class="language-bash" data-language="bash"><code class="language-bash">var 移动值 <span class="token operator">=</span> <span class="token punctuation">(</span>目标位置 - 物体当前位置<span class="token punctuation">)</span> / 步长数）
 移动值 <span class="token operator">></span> <span class="token number">0</span> ? Math.ceil<span class="token punctuation">(</span>移动值<span class="token punctuation">)</span> <span class="token builtin class-name">:</span> Math.floor<span class="token punctuation">(</span>移动值<span class="token punctuation">)</span>
 这样不管是往前还是往后，都可以精准到达位置</code></pre>
 <h2 id="obj-timer-对象加属性讲解">obj.timer 对象加属性讲解</h2>
-<p>首先我们要obj.timer里面的obj和timer分别是什么，它们代表什么意思<br><br>
-<strong>1.obj</strong><br><br>
-这里的obj可以理解为一个对象</p>
+<p>首先我们要obj.timer里面的obj和timer分别是什么，它们代表什么意思</p>
+<p><strong>1.obj</strong></p>
+<p>这里的obj可以理解为一个对象</p>
 <pre class="language-javascript" data-language="javascript"><code class="language-javascript">它是这样来的
 <span class="token keyword">var</span> obj <span class="token operator">=</span> document<span class="token punctuation">.</span><span class="token function">querySelector</span><span class="token punctuation">(</span><span class="token string">'div'</span><span class="token punctuation">)</span><span class="token punctuation">;</span></code></pre>
-<p>也就是这个div就是obj<br><br>
-<strong>2.timer又是什么呢？</strong><br><br>
-这里timer其实是obj的一个属性，为什么是属性呢，这是因为我们在JS获取的元素它都算是一个「对象」，所以我们这名话相当于是 对象.属性 这个属性的名称可以随便写，它可以进行赋值等操作，和对象里面的属性是一个意思</p>
+<p>也就是这个div就是obj</p>
+<p><strong>2.timer又是什么呢？</strong></p>
+<p>这里timer其实是obj的一个属性，为什么是属性呢，这是因为我们在JS获取的元素它都算是一个「对象」，所以我们这名话相当于是 对象.属性 这个属性的名称可以随便写，它可以进行赋值等操作，和对象里面的属性是一个意思</p>
 <pre class="language-javascript" data-language="javascript"><code class="language-javascript">obj<span class="token punctuation">.</span><span class="token function-variable function">timer</span> <span class="token operator">=</span> <span class="token keyword">function</span><span class="token punctuation">(</span><span class="token punctuation">)</span> <span class="token punctuation">&#123;</span><span class="token punctuation">&#125;</span><span class="token punctuation">;</span>
 obj<span class="token punctuation">.</span>timer <span class="token operator">=</span> <span class="token number">1023</span><span class="token punctuation">;</span>
 obj<span class="token punctuation">.</span>timer <span class="token operator">=</span> <span class="token string">'1023'</span><span class="token punctuation">;</span></code></pre>
 <p>它可以是一个函数，也可以是一个字符串或者数组，它在动画里面可以起到节省空间的作用，具体看JS动画效果里面的代码，总之它就和普通的对象里面的属性是差不多的，作用也有很多</p>
 <h2 id="三大系列offset-client-scroll-各自用法">三大系列offset client scroll 各自用法</h2>
-<p><strong>1.offset:</strong> 返回自身包括padding，边框、内容区的宽度，offset系列经常用于获得元素位置<br><br>
-<strong>2.client:</strong> 返回自身包括padding，内容区的宽度，不含边框，client经常用于获取元素大小<br><br>
-<strong>3.scroll:</strong> 返回自身实际的宽度，不含边框，scroll经常用于获取滚动距离<br><br>
-<strong>总结</strong>：上面三个返回的值都是不带单位的，注意！页面滚动的距离通过 window.pagexoffset</p>
+<p><strong>1.offset:</strong> 返回自身包括padding，边框、内容区的宽度，offset系列经常用于获得元素位置</p>
+<p><strong>2.client:</strong> 返回自身包括padding，内容区的宽度，不含边框，client经常用于获取元素大小</p>
+<p><strong>3.scroll:</strong> 返回自身实际的宽度，不含边框，scroll经常用于获取滚动距离</p>
+<p><em>总结：上面三个返回的值都是不带单位的，注意！页面滚动的距离通过 window.pagexoffset</em></p>
 <h2 id="Animate-obj-target-callback-里面的回调函数">Animate(obj,target,callback)里面的回调函数</h2>
 <p>先介绍一下前面两个，obj是要执行动画的对象，target是目标位置是多少<br>
 然后来到callback这里没有代码，不是很能详细讲解，大概说一下<br>

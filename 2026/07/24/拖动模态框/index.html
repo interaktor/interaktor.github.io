@@ -139,15 +139,26 @@
 視覺上，盒子的中心點貼在了頁面正中間。
 
 但 JS 心理以為的左上角，和視覺上盒子的真正左上角，產生了 250px 的偏差（偏移量）！</code></pre>
-<p>「實際上它已經移動了，但是在觀感上它卻沒有移動」left改变物理排版，translatent只是视觉上的移动<br><br>
-(1)關於 transform:<br> translate(-50%, -50%) 造成的「數據與視覺脫節」BUG<br>
-現象：在計算 x = e.pageX - box.offsetLeft 時，算出來的 x 居然是個負數，但最終拖動效果卻完全正常。<br><br>
-(2)原因拆解：<br><br>
-JS 數據層：box.offsetLeft 只認 CSS 的 left: 50%，JS 認為盒子的左邊緣在屏幕中間。<br>
+<p>「實際上它已經移動了，但是在觀感上它卻沒有移動」left改变物理排版，translatent只是视觉上的移动</p>
+<ol>
+<li>
+<p>關於 transform:<br> translate(-50%, -50%) 造成的「數據與視覺脫節」BUG<br>
+現象：在計算 x = e.pageX - box.offsetLeft 時，算出來的 x 居然是個負數，但最終拖動效果卻完全正常。</p>
+</li>
+<li>
+<p>原因拆解：</p>
+<p>JS 數據層：box.offsetLeft 只認 CSS 的 left: 50%，JS 認為盒子的左邊緣在屏幕中間。<br>
 CSS 視覺層：transform: translate(-50%) 只是顯卡渲染時的視覺位移（把盒子往左拉了半個身位），讓盒子的中心點在視覺上對齊了屏幕中間，但它完全不會更新 offsetLeft 的值。<br>
-負負得正：因為點擊時算出的 x 包含了這 250px 的視覺偏差（算出負數），而在拖動賦值 box.style.left 時，transform 又默默把盒子往左拉了 250px，兩者完美抵消！<br><br>
-(3)避坑結論：<br>如果要用 JS 精準計算拖動座標，建議移除 transform 居中，改用 JS 初始化算好居中位置，或者明確知道自己賦值的是「帶有視覺偏移的 left」。<br><br>
-(4)最后的解决方法：</p>
+負負得正：因為點擊時算出的 x 包含了這 250px 的視覺偏差（算出負數），而在拖動賦值 box.style.left 時，transform 又默默把盒子往左拉了 250px，兩者完美抵消！</p>
+<ol start="3">
+<li>避坑結論:</li>
+</ol>
+<p>如果要用 JS 精準計算拖動座標，建議移除 transform 居中，改用 JS 初始化算好居中位置，或者明確知道自己賦值的是「帶有視覺偏移的 left」。</p>
+<ol start="4">
+<li>最后的解决方法：</li>
+</ol>
+</li>
+</ol>
 <pre class="language-bash" data-language="bash"><code class="language-bash">CSS 修改：去掉 transform: translate<span class="token punctuation">(</span>-50%, -50%<span class="token punctuation">)</span>。
 JS 初始化：在彈出模態框時，用 JS 一次性把居中位置算好賦值給它（或者用 margin）。
 優點：offsetLeft 和視覺左上角 <span class="token number">100</span>% 重合，x 算出來永遠是正數，邏輯極度乾淨！</code></pre>
